@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  GUEST
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  fullName     String    @map("full_name")
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  bookings     Booking[]
+  logs         EntityLog[]
+
+  @@map("users")
+}
+
+model Hotel {
+  id          Int      @id @default(autoincrement())
+  name        String
+  address     String
+  rating      Float
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  rooms       Room[]
+
+  @@map("hotels")
+}
+
+model Room {
+  id          Int      @id @default(autoincrement())
+  hotelId     Int      @map("hotel_id")
+  roomType    String   @map("room_type")
+  pricePerNight Float  @map("price_per_night")
+  capacity    Int
+  isAvailable Boolean  @default(true) @map("is_available")
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  bookings    Booking[]
+
+  @@map("rooms")
+}
+
+model Booking {
+  id          Int           @id @default(autoincrement())
+  userId      Int           @map("user_id")
+  roomId      Int           @map("room_id")
+  checkIn     DateTime      @map("check_in")
+  checkOut    DateTime      @map("check_out")
+  status      BookingStatus @default(PENDING)
+  totalAmount Float         @map("total_amount")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room        Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("bookings")
+}
+
+model EntityLog {
+  id         Int      @id @default(autoincrement())
+  entityType String   @map("entity_type")
+  entityId   Int      @map("entity_id")
+  action     String
+  userId     Int?     @map("user_id")
+  details    String?
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("entity_logs")
+}
