@@ -11,14 +11,6 @@ const {
 
 const router = express.Router();
 
-/**
- * @swagger
- * /api/bookings:
- *   get:
- *     tags: [Bookings]
- *     summary: Список бронирований (USER — свои, ADMIN — все)
- *     security: [{ bearerAuth: [] }]
- */
 router.get(
   '/',
   requireAuth,
@@ -27,7 +19,6 @@ router.get(
   validate,
   bookingController.getBookings
 );
-
 router.get(
   '/:id',
   requireAuth,
@@ -36,7 +27,6 @@ router.get(
   validate,
   bookingController.getBookingById
 );
-
 router.post(
   '/',
   requireAuth,
@@ -45,7 +35,6 @@ router.post(
   validate,
   bookingController.createBooking
 );
-
 router.put(
   '/:id',
   requireAuth,
@@ -55,15 +44,6 @@ router.put(
   validate,
   bookingController.updateBooking
 );
-
-/**
- * @swagger
- * /api/bookings/{id}/cancel:
- *   post:
- *     tags: [Bookings]
- *     summary: Отмена бронирования (не позднее чем за 7 дней до заезда)
- *     security: [{ bearerAuth: [] }]
- */
 router.post(
   '/:id/cancel',
   requireAuth,
@@ -72,7 +52,6 @@ router.post(
   validate,
   bookingController.cancelBooking
 );
-
 router.delete(
   '/:id',
   requireAuth,
@@ -81,7 +60,6 @@ router.delete(
   validate,
   bookingController.deleteBooking
 );
-
 router.get(
   '/:id/logs',
   requireAuth,

@@ -49,7 +49,14 @@ REST API для управления отелями, номерами и бро�
 
 ```bash
 git clone <url-репозитория>
-cd exam_api_var1
+cd exam_api_var2
+npm install
+```
+
+Если `prisma generate` не скачивает движки (часто в РФ), перед установкой выполните в PowerShell:
+
+```powershell
+$env:PRISMA_ENGINES_MIRROR="https://cdn.npmmirror.com/binaries/prisma"
 npm install
 ```
 
